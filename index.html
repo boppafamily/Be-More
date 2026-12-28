@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be More — Parent / Adult Reading &amp; Listening</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --parchment: #F2ECE0;
+      --parchment-soft: #F8F4EC;
+      --sage: #839C88;
+      --sage-soft: rgba(131, 156, 136, 0.16);
+      --slate: #859EB3;
+      --slate-soft: rgba(133, 158, 179, 0.18);
+      --terracotta: #B97B67;
+      --terracotta-soft: rgba(185, 123, 103, 0.16);
+      --ink: #2E3430;
+      --ink-muted: #5C655F;
+      --border: rgba(46, 52, 48, 0.1);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+      /* Subtle matte paper grain */
+      background-image: radial-gradient(rgba(46, 52, 48, 0.03) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 20px 32px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 14px 14px 4px 4px;
+      border: 2.5px solid var(--slate);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 3px;
+      background: var(--parchment-soft);
+    }
+
+    .arch-icon span {
+      width: 6px;
+      height: 11px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--sage);
+    }
+
+    .brand-name {
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .profile-chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--parchment-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Header */
+    .hero-header h1 {
+      font-family: "Fraunces", serif;
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-header p {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--parchment-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    /* Flagship Card */
+    .flagship-card {
+      background: var(--parchment-soft);
+      border: 1.5px solid var(--terracotta);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 26px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .flagship-card:active {
+      transform: scale(0.99);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-terracotta {
+      background: var(--terracotta-soft);
+      color: #7D4938;
+    }
+
+    .badge-sage {
+      background: var(--sage-soft);
+      color: #3E5443;
+    }
+
+    .badge-slate {
+      background: var(--slate-soft);
+      color: #3E5468;
+    }
+
+    .meta-duration {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .flagship-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .flagship-sub {
+      font-size: 0.85rem;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .flagship-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .card-footer-action {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Section title */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .section-heading span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Horizontal Shelf */
+    .shelf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .shelf-card {
+      background: var(--parchment-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .shelf-card:active {
+      transform: scale(0.99);
+    }
+
+    .cover-tile {
+      flex: 0 0 60px;
+      height: 78px;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      font-family: "Fraunces", serif;
+      font-size: 0.78rem;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .bg-sage { background: var(--sage); }
+    .bg-slate { background: var(--slate); }
+    .bg-terracotta { background: var(--terracotta); }
+
+    .shelf-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shelf-body h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin-bottom: 2px;
+    }
+
+    .shelf-pack {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .shelf-line {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Footer Utility Card */
+    .table-card {
+      background: var(--sage-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .table-card h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .table-card p {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-pill {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--sage);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    /* Modal Pairing Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 52, 48, 0.35);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: var(--parchment-soft);
+      border-radius: 26px 26px 20px 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px 22px 26px;
+    }
+
+    .drawer-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 0 auto 16px;
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-header h2 {
+      font-family: "Fraunces", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .close-btn {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      flex: 0 0 32px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--parchment);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .tab-panel {
+      display: none;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .prompt-box {
+      background: var(--parchment);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .prompt-box strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .bridge-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--slate);
+      background: var(--slate-soft);
+      color: #2E4253;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <div class="arch-icon" aria-hidden="true"><span></span></div>
+        <span class="brand-name">Be More</span>
+      </div>
+      <span class="profile-chip">Parent / Adult</span>
+    </header>
+
+    <section class="hero-header">
+      <h1>Reading &amp; Listening</h1>
+      <p>Literary companions to the Be More packs—for private grounding and shared family tables.</p>
+    </section>
+
+    <nav class="filters" aria-label="Filter companion shelf">
+      <button class="filter-pill active" data-filter="all">All 6</button>
+      <button class="filter-pill" data-filter="audio">Audio + Essay</button>
+      <button class="filter-pill" data-filter="evening">Evening Wind-Down</button>
+      <button class="filter-pill" data-filter="bookclub">Book Club Ready</button>
+    </nav>
+
+    <!-- Flagship Anchor -->
+    <article class="flagship-card" data-id="tree" data-tags="audio bookclub">
+      <div class="tag-row">
+        <span class="badge badge-terracotta">Flagship Pairing</span>
+        <span class="meta-duration">Book · 12m Audio</span>
+      </div>
+      <h2 class="flagship-title">The Forest We Carry</h2>
+      <div class="flagship-sub">Companion to Be More Tree</div>
+      <p class="flagship-desc">Honouring past seasons and old roots without carrying every branch as tension.</p>
+      <div class="card-footer-action">
+        <span>Open meditation &amp; check-in</span>
+        <span aria-hidden="true">→</span>
+      </div>
+    </article>
+
+    <section class="section-heading">
+      <h2>More Companion Titles</h2>
+      <span>Tap any pairing</span>
+    </section>
+
+    <section class="shelf-list" id="shelfList">
+      <article class="shelf-card" data-id="bee" data-tags="audio bookclub">
+        <div class="cover-tile bg-sage">Bee</div>
+        <div class="shelf-body">
+          <h3>What the Hive Keeps</h3>
+          <div class="shelf-pack">With Be More Bee · 9m Audio</div>
+          <p class="shelf-line">Slowing down the invisible load with soft humming breathwork.</p>
+          <span class="badge badge-sage">Shared Focus</span>
+        </div>
+      </article>
+
+      <article class="shelf-card" data-id="river" data-tags="evening">
+        <div class="cover-tile bg-slate">River</div>
+        <div class="shelf-body">
+          <h3>The Current Beneath</h3>
+          <div class="shelf-pack">With Be More River · 11m Audio</div>
+          <p class="shelf-line">Letting change and weekday friction move past without damming it.</p>
+          <span class="badge badge-slate">Evening Wind-Down</span>
+        </div>
+      </article>
+
+      <article class="shelf-card" data-id="hedgehog" data-tags="evening">
+        <div class="cover-tile bg-terracotta">Rest</div>
+        <div class="shelf-body">
+          <h3>How We Uncurl</h3>
+          <div class="shelf-pack">With Be More Hedgehog · 10m Audio</div>
+          <p class="shelf-line">Body-scan boundaries and permission to stop before empty.</p>
+          <span class="badge badge-terracotta">Recharge</span>
+        </div>
+      </article>
+
+      <article class="shelf-card" data-id="robin" data-tags="audio bookclub">
+        <div class="cover-tile bg-sage">Joy</div>
+        <div class="shelf-body">
+          <h3>Small Morning Mercies</h3>
+          <div class="shelf-pack">With Be More Robin · 7m Audio</div>
+          <p class="shelf-line">Rebuilding attention around ordinary sounds before checking screens.</p>
+          <span class="badge badge-sage">Morning Reset</span>
+        </div>
+      </article>
+
+      <article class="shelf-card" data-id="mountain" data-tags="evening bookclub">
+        <div class="cover-tile bg-slate">Still</div>
+        <div class="shelf-body">
+          <h3>Standing in Weather</h3>
+          <div class="shelf-pack">With Be More Mountain · 14m Audio</div>
+          <p class="shelf-line">Steady perspective when life’s pressure doesn’t clear overnight.</p>
+          <span class="badge badge-slate">Perspective</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-card">
+      <div>
+        <h3>Bring It to the Table</h3>
+        <p>Opt-out friendly prompts—drawing or passing is always welcome.</p>
+      </div>
+      <button class="btn-pill" id="randomPromptBtn">Family Together</button>
+    </section>
+  </main>
+
+  <!-- Pairing Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div>
+          <span class="badge badge-terracotta" id="drawerBadge">Companion</span>
+          <h2 id="drawerTitle">Title</h2>
+          <div class="shelf-pack" id="drawerPack">Pack</div>
+        </div>
+        <button class="close-btn" id="closeDrawer" aria-label="Close drawer">&times;</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="read">Read / Listen</button>
+        <button class="tab-btn" data-tab="meditation">Meditation</button>
+        <button class="tab-btn" data-tab="checkin">Family Check-In</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-read">
+        <p id="drawerSummary"></p>
+        <div class="prompt-box">
+          <strong>Private Journal Prompt</strong>
+          <span id="drawerPrompt"></span>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-meditation">
+        <p><strong id="drawerMedTitle"></strong></p>
+        <p id="drawerMedDesc" style="margin-top: 6px; color: var(--ink-muted);"></p>
+      </div>
+
+      <div class="tab-panel" id="tab-checkin">
+        <p><strong id="drawerCheckTitle"></strong></p>
+        <p id="drawerCheckDesc" style="margin-top: 6px; color: var(--ink-muted);"></p>
+        <div class="prompt-box">
+          <strong>Gentle Rule</strong>
+          Drawing, listening quietly, or passing with a wave is always welcome.
+        </div>
+      </div>
+
+      <button class="bridge-btn" id="bridgeBtn">Play the kids’ version</button>
+    </div>
+  </div>
+
+  <script>
+    const pairings = {
+      tree: {
+        badge: "Flagship Pairing",
+        title: "The Forest We Carry",
+        pack: "Companion to Be More Tree · Book + 12m Audio",
+        summary: "Jessie’s companion book explores the underground root systems of adulthood: the histories, loyalties, and quiet resilience we bring into family life.",
+        prompt: "Which old roots are still steadying you today—and which branch can you finally set down?",
+        medTitle: "Forest Floor & Canopy (12 min)",
+        medDesc: "Settle your feet, soften the jaw, and picture shared roots holding your household steady through changing seasons.",
+        checkTitle: "Root-to-Crown Check-In",
+        checkDesc: "Draw one tree together: roots for what helps you feel safe, trunk for a steady value, leaves for small joys."
+      },
+      bee: {
+        badge: "Shared Focus",
+        title: "What the Hive Keeps",
+        pack: "Companion to Be More Bee · Essay + 9m Audio",
+        summary: "A warm look at shared labour, loyalty, and tending the invisible work of a household without burning out.",
+        prompt: "Where are you carrying extra nectar out of habit rather than need?",
+        medTitle: "The Quiet Tend (9 min)",
+        medDesc: "Short inhale and gentle humming exhale to lower chest tension and reset scattered attention.",
+        checkTitle: "Pollen Pass",
+        checkDesc: "Pass a pebble around the table. Name one small kindness someone offered today—or pass with a wave."
+      },
+      river: {
+        badge: "Evening Wind-Down",
+        title: "The Current Beneath",
+        pack: "Companion to Be More River · Essay + 11m Audio",
+        summary: "Reflects on grief, transition, and letting weekday friction move past instead of trying to hold every feeling still.",
+        prompt: "What difficult feeling gets softer when you stop trying to solve it tonight?",
+        medTitle: "Leaves on the Stream (11 min)",
+        medDesc: "Picture worries and sharp thoughts as twigs drifting past rather than dams you have to fight.",
+        checkTitle: "Paper-Boat Release",
+        checkDesc: "Scribble or draw one tough moment on scrap paper, fold a boat, and float it in a bowl or puddle."
+      },
+      hedgehog: {
+        badge: "Recharge",
+        title: "How We Uncurl",
+        pack: "Companion to Be More Hedgehog · Essay + 10m Audio",
+        summary: "About protection, sensory overload, and the courage to soften again after hard seasons.",
+        prompt: "What is one small sign that tells you it’s time to tuck in before you hit empty?",
+        medTitle: "Safe Perimeter (10 min)",
+        medDesc: "A slow tension-and-release body scan focused on shoulders, hands, and knowing you are allowed to rest.",
+        checkTitle: "Cosy Corner Check",
+        checkDesc: "Agree on one no-questions-asked recharge signal for the week (such as a special cushion or coaster)."
+      },
+      robin: {
+        badge: "Morning Reset",
+        title: "Small Morning Mercies",
+        pack: "Companion to Be More Robin · Essay + 7m Audio",
+        summary: "Frames ordinary attention and quiet curiosity as daily anchors before the noise of the day starts.",
+        prompt: "What tiny detail in your home or street made you pause this week?",
+        medTitle: "Three Small Notes (7 min)",
+        medDesc: "Open awareness to three sounds—near, medium, and far—before picking one gentle intention.",
+        checkTitle: "Threshold Spot",
+        checkDesc: "At breakfast or the front door, share one colour, one texture, or one living movement you noticed."
+      },
+      mountain: {
+        badge: "Perspective",
+        title: "Standing in Weather",
+        pack: "Companion to Be More Mountain · Essay + 14m Audio",
+        summary: "Grounded endurance for long weeks when stress doesn’t clear overnight.",
+        prompt: "If today’s mood is weather, what remains steady underneath it?",
+        medTitle: "Wide Horizon (14 min)",
+        medDesc: "Anchor in steady breathing while imagining clouds, wind, and rain passing below a calm ridge.",
+        checkTitle: "Weather vs. Stone",
+        checkDesc: "Sort today’s moods into passing weather (tired, grumpy) and steady stone (loved, capable)."
+      }
+    };
+
+    const backdrop = document.getElementById("drawerBackdrop");
+    const closeBtn = document.getElementById("closeDrawer");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    const allCards = document.querySelectorAll(".flagship-card, .shelf-card");
+
+    function openPairing(id) {
+      const data = pairings[id];
+      if (!data) return;
+      document.getElementById("drawerBadge").textContent = data.badge;
+      document.getElementById("drawerTitle").textContent = data.title;
+      document.getElementById("drawerPack").textContent = data.pack;
+      document.getElementById("drawerSummary").textContent = data.summary;
+      document.getElementById("drawerPrompt").textContent = data.prompt;
+      document.getElementById("drawerMedTitle").textContent = data.medTitle;
+      document.getElementById("drawerMedDesc").textContent = data.medDesc;
+      document.getElementById("drawerCheckTitle").textContent = data.checkTitle;
+      document.getElementById("drawerCheckDesc").textContent = data.checkDesc;
+      document.getElementById("bridgeBtn").textContent =
+        "Play the kids’ version: " + data.pack.replace("Companion to ", "").split(" ·")[0];
+
+      setTab("read");
+      backdrop.classList.add("open");
+    }
+
+    function setTab(name) {
+      tabButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === name));
+      tabPanels.forEach((panel) => panel.classList.toggle("active", panel.id === "tab-" + name));
+    }
+
+    allCards.forEach((card) => {
+      card.addEventListener("click", () => openPairing(card.dataset.id));
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    closeBtn.addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) backdrop.classList.remove("open");
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        allCards.forEach((card) => {
+          const tags = card.dataset.tags || "";
+          card.classList.toggle("hidden", filter !== "all" && !tags.includes(filter));
+        });
+      });
+    });
+
+    document.getElementById("randomPromptBtn").addEventListener("click", () => {
+      openPairing("tree");
+      setTab("checkin");
+    });
+
+    document.getElementById("bridgeBtn").addEventListener("click", () => {
+      backdrop.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
